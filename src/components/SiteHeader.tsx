@@ -4,6 +4,7 @@ const navLinks = [
   { to: '/', label: 'Home', exact: true },
   { to: '/trainings/', label: 'Trainings', exact: false },
   { to: '/members/', label: 'Members', exact: false },
+  { to: '/archive/', label: 'Archive', exact: false },
 ] as const;
 
 export function SiteHeader() {
@@ -41,14 +42,6 @@ export function SiteHeader() {
                 {label}
               </Link>
             ))}
-            <a
-              href="https://archive.smujudge.com/index.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-foreground"
-            >
-              Archive ↗
-            </a>
           </div>
         </nav>
       </div>
