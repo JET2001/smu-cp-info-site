@@ -18,20 +18,30 @@ export function ContestsList({
         >
           <ContestHeading {...contest} />
           <div className="grid grid-cols-2 gap-3 mobile:flex mobile:flex-wrap">
-            {Object.entries(contest.info).map(
-              ([label, url]) =>
-                url && (
-                  <a
-                    key={label}
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded border border-border px-4 py-3 text-center font-semibold hover:text-accent"
-                  >
-                    {label} ↗
-                  </a>
-                ),
-            )}
+            {Object.entries(contest.info).map(([label, url]) => {
+              if (!url) return null;
+              const scoreboard = label === 'Scoreboard';
+              const localCsv =
+                scoreboard && url.startsWith('/') && url.endsWith('.csv');
+              return (
+                <a
+                  key={label}
+                  href={
+                    localCsv
+                      ? '/archive/' +
+                        encodeURIComponent(contest.folder) +
+                        '/scoreboard/'
+                      : url
+                  }
+                  target={scoreboard ? undefined : '_blank'}
+                  rel="noopener noreferrer"
+                  className="rounded border border-border px-4 py-3 text-center font-semibold hover:text-accent"
+                >
+                  {label}
+                  {!scoreboard && ' ↗'}
+                </a>
+              );
+            })}
           </div>
           {(['setters', 'testers'] as const).map((role) => {
             const names = contest[role].filter(

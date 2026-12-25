@@ -71,6 +71,7 @@ export async function loadContests(): Promise<InternalContest[]> {
         );
       }
       return {
+        folder: row.Folder,
         title: row.Title,
         date: row.Date,
         setters: names(row.Setters),
