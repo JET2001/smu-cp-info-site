@@ -2,12 +2,12 @@ import { queryOptions, useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { PageHeading } from '../components/PageHeading';
 import { MembersList } from '../members/components/MembersList';
-import { loadMemberRatings, loadMembers } from '../members/logic';
+import { loadMemberRatings, loadInternalMembers } from '../members/logic';
 import { pageMeta } from '../seo';
 
 const memberQueryOptions = queryOptions({
   queryKey: ['members'],
-  queryFn: loadMembers,
+  queryFn: loadInternalMembers,
 });
 
 export const Route = createFileRoute('/members')({

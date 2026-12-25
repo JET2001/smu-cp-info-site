@@ -58,3 +58,27 @@ export async function getCodeforcesUsers(
 
   return [];
 }
+
+export async function ratingAt(handle: string, cutoff: Date) {
+  const response = await fetch(
+    'https://codeforces.com/api/user.rating?handle=' +
+      encodeURIComponent(handle),
+    { signal: AbortSignal.timeout(15000) },
+  );
+  if (!response.ok) throw new Error('Codeforces HTTP ' + response.status);
+  const data = await response.json();
+  if (data.status !== 'OK' || !Array.isArray(data.result))
+    throw new Error(data.comment ?? 'Invalid rating history');
+  let latest = -1;
+  let rating: number | null = null;
+  for (const { ratingUpdateTimeSeconds, newRating } of data.result) {
+    if (
+      ratingUpdateTimeSeconds > latest &&
+      ratingUpdateTimeSeconds * 1000 <= cutoff.getTime()
+    ) {
+      latest = ratingUpdateTimeSeconds;
+      rating = newRating;
+    }
+  }
+  return rating;
+}
