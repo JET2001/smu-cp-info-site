@@ -66,19 +66,23 @@ export function TeamsList({
                   <div key={result.date + result.title}>
                     <ContestHeading {...result} />
                     <p className="mt-1 text-muted">
-                      Contest rank {result.contest_rank}
+                      Contest rank {result.contest_rank} of{' '}
+                      {result.total_teams_contest}
                       {result.apac_rank && result.apac_rank !== 'NA' && (
                         <>
                           {' · Combined APAC rank '}
                           <strong className="text-foreground">
                             {result.apac_rank}
+                            {result.total_teams_apac &&
+                              ` of ${result.total_teams_apac}`}
                           </strong>
                         </>
                       )}
                     </p>
                   </div>
                 ))}
-                {!team.icpc_contests.length && 'No results recorded.'}
+                {!team.icpc_contests.length &&
+                  (team.participation_note ?? 'No results recorded.')}
               </td>
             </tr>
           ))}

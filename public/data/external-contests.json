@@ -4,34 +4,44 @@
     "title": "The 2024 ICPC Asia Hanoi Regional Contest",
     "date": "13 December 2024",
     "contest_rank": "34",
-    "apac_rank": "92 (est.)"
+    "total_teams_contest": 137,
+    "apac_rank": "92 (est.)",
+    "total_teams_apac": 307
   },
   {
     "team_id": "2024-t1",
     "title": "The 2025 ICPC Asia Pacific Championship",
     "date": "1 March 2025",
     "contest_rank": "64",
-    "apac_rank": ""
+    "total_teams_contest": 65,
+    "apac_rank": "",
+    "total_teams_apac": null
   },
   {
     "team_id": "2025-t1",
     "title": "The 2025 ICPC Asia Ho Chi Minh City Regional Contest",
     "date": "12 December 2025",
     "contest_rank": "42",
-    "apac_rank": "105"
+    "total_teams_contest": 129,
+    "apac_rank": "105",
+    "total_teams_apac": 332
   },
   {
     "team_id": "2025-t2",
     "title": "The 2025 ICPC Asia Ho Chi Minh City Regional Contest",
     "date": "12 December 2025",
     "contest_rank": "83",
-    "apac_rank": "192"
+    "total_teams_contest": 129,
+    "apac_rank": "192",
+    "total_teams_apac": 332
   },
   {
     "team_id": "2026-t1",
     "title": "The 2026 ICPC Danang Regional Contest",
     "date": "11 December 2026",
     "contest_rank": "42",
-    "apac_rank": "75"
+    "total_teams_contest": 136,
+    "apac_rank": "75",
+    "total_teams_apac": 256
   }
 ]
