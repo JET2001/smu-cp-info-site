@@ -7,6 +7,7 @@ export type ExternalContest = {
 };
 
 export type InternalContest = {
+  folder: string;
   title: string;
   date: string;
   setters: string[];

@@ -39,7 +39,7 @@ export async function loadTeams(): Promise<Team[]> {
 }
 
 export async function loadContests(): Promise<InternalContest[]> {
-  const contests = await loadData<InternalContest & { folder: string }>('internal-contests');
+  const contests = await loadData<InternalContest>('internal-contests');
   for (const { folder, info } of contests) {
     for (const key of Object.keys(info) as (keyof typeof info)[]) {
       const file = info[key];

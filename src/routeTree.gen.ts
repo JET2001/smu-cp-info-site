@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArchiveRouteImport } from './routes/archive'
 import { Route as MembersRouteImport } from './routes/members'
 import { Route as TrainingsRouteImport } from './routes/trainings'
+import { Route as ArchiveContestFolderScoreboardRouteImport } from './routes/archive_.$contestFolder.scoreboard'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,26 @@ const TrainingsRoute = TrainingsRouteImport.update({
   path: '/trainings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArchiveContestFolderScoreboardRoute =
+  ArchiveContestFolderScoreboardRouteImport.update({
+    id: '/archive_/$contestFolder/scoreboard',
+    path: '/archive/$contestFolder/scoreboard',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/archive': typeof ArchiveRoute
   '/members': typeof MembersRoute
   '/trainings': typeof TrainingsRoute
+  '/archive/$contestFolder/scoreboard': typeof ArchiveContestFolderScoreboardRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/archive': typeof ArchiveRoute
   '/members': typeof MembersRoute
   '/trainings': typeof TrainingsRoute
+  '/archive/$contestFolder/scoreboard': typeof ArchiveContestFolderScoreboardRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +62,30 @@ export interface FileRoutesById {
   '/archive': typeof ArchiveRoute
   '/members': typeof MembersRoute
   '/trainings': typeof TrainingsRoute
+  '/archive_/$contestFolder/scoreboard': typeof ArchiveContestFolderScoreboardRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/archive' | '/members' | '/trainings'
+  fullPaths:
+    | '/'
+    | '/archive'
+    | '/members'
+    | '/trainings'
+    | '/archive/$contestFolder/scoreboard'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/archive' | '/members' | '/trainings'
-  id: '__root__' | '/' | '/archive' | '/members' | '/trainings'
+  to:
+    | '/'
+    | '/archive'
+    | '/members'
+    | '/trainings'
+    | '/archive/$contestFolder/scoreboard'
+  id:
+    | '__root__'
+    | '/'
+    | '/archive'
+    | '/members'
+    | '/trainings'
+    | '/archive_/$contestFolder/scoreboard'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +93,7 @@ export interface RootRouteChildren {
   ArchiveRoute: typeof ArchiveRoute
   MembersRoute: typeof MembersRoute
   TrainingsRoute: typeof TrainingsRoute
+  ArchiveContestFolderScoreboardRoute: typeof ArchiveContestFolderScoreboardRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +126,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrainingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/archive_/$contestFolder/scoreboard': {
+      id: '/archive_/$contestFolder/scoreboard'
+      path: '/archive/$contestFolder/scoreboard'
+      fullPath: '/archive/$contestFolder/scoreboard'
+      preLoaderRoute: typeof ArchiveContestFolderScoreboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +141,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArchiveRoute: ArchiveRoute,
   MembersRoute: MembersRoute,
   TrainingsRoute: TrainingsRoute,
+  ArchiveContestFolderScoreboardRoute: ArchiveContestFolderScoreboardRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
