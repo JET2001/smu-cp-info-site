@@ -8,7 +8,7 @@ import {
 
 import { type Member } from './types';
 
-async function loadCodeforcesRatings(members: Member[]) {
+export async function loadCodeforcesRatings(members: Member[]) {
   const handles = members
     .map((member) => member.codeforces)
     .filter((handle): handle is string => handle !== undefined);
@@ -40,7 +40,7 @@ export function parseMembers(csv: string) {
   });
 }
 
-export async function loadMembers() {
+export async function loadArchiveMembers() {
   const response = await fetch('/data/members.csv');
 
   if (!response.ok) {
@@ -49,6 +49,12 @@ export async function loadMembers() {
 
   return parseMembers(await response.text());
 }
+
+export async function loadInternalMembers() {
+  const members = await loadArchiveMembers();
+  return members.filter(member => !member.remarks?.includes('External'));
+}
+
 async function loadAtcoderRatings() {
   const response = await fetch('/data/atcoder-ratings.json');
 
@@ -60,6 +66,7 @@ async function loadAtcoderRatings() {
 }
 
 export async function loadMemberRatings(members: Member[]) {
+
   const [codeforcesResult, atcoderResult] = await Promise.allSettled([
     loadCodeforcesRatings(members),
     loadAtcoderRatings(),
