@@ -22,6 +22,18 @@ it('resolves the published rosters, coaches, credits and local resources', async
     contests,
   );
   for (const team of teams) {
+    for (const result of team.icpc_contests) {
+      expect(result.total_teams_contest).toBeGreaterThanOrEqual(
+        Number(result.contest_rank),
+      );
+      if (result.apac_rank && result.apac_rank !== 'NA') {
+        expect(result.total_teams_apac).toBeGreaterThanOrEqual(
+          parseInt(result.apac_rank, 10),
+        );
+      } else {
+        expect(result.total_teams_apac).toBeNull();
+      }
+    }
     for (const name of [...team.team_members, ...team.team_coaches])
       expect(directory.get(name), name).toBeDefined();
   }
@@ -57,6 +69,8 @@ it('keeps older teams without coaches or results and sorts results by date', asy
       title: 'First',
       date: '13 December 2024',
       contest_rank: '34',
+      total_teams_contest: 137,
+      total_teams_apac: 307,
       apac_rank: '92 (est.)',
     },
     {
@@ -64,6 +78,8 @@ it('keeps older teams without coaches or results and sorts results by date', asy
       title: 'Second',
       date: '1 March 2025',
       contest_rank: '64',
+      total_teams_contest: 65,
+      total_teams_apac: null,
       apac_rank: 'NA',
     },
   ];

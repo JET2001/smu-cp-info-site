@@ -3,7 +3,9 @@ export type ExternalContest = {
   title: string;
   date: string;
   contest_rank: string;
+  total_teams_contest: number;
   apac_rank: string;
+  total_teams_apac: number | null;
 };
 
 export type InternalContest = {
