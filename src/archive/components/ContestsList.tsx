@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import type { InternalContest } from '../types';
 import { Handle, ContestHeading, type Profiles } from './ArchiveDetails';
 
@@ -17,43 +18,88 @@ export function ContestsList({
           className="space-y-5 border-b border-border py-6 text-sm wrap-anywhere"
         >
           <ContestHeading {...contest} />
-          <div className="grid grid-cols-2 gap-3 mobile:flex mobile:flex-wrap">
-            {Object.entries(contest.info).map(
-              ([label, url]) =>
-                url && (
-                  <a
-                    key={label}
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded border border-border px-4 py-3 text-center font-semibold hover:text-accent"
-                  >
-                    {label} ↗
-                  </a>
-                ),
-            )}
-          </div>
-          {(['setters', 'testers'] as const).map((role) => {
-            const names = contest[role].filter(
-              (name) => profiles.directory.get(name)?.codeforces,
-            );
-            return (
-              names.length > 0 && (
-                <div
-                  key={role}
-                  className="flex flex-wrap items-baseline gap-x-4 gap-y-2"
-                >
-                  <span className="text-label uppercase tracking-widest text-muted">
-                    {role}
-                  </span>
-                  {names.map((name) => (
-                    <Handle key={name} name={name} profiles={profiles} />
-                  ))}
-                </div>
-              )
-            );
-          })}
+          <nav className="grid grid-cols-2 gap-3 mobile:flex mobile:flex-wrap">
+            {Object.entries(contest.info).map(([label, url]) => (
+              <ContestInfoLink
+                key={label}
+                label={label}
+                url={url}
+                folder={contest.folder}
+              />
+            ))}
+          </nav>
+          {(['setters', 'testers'] as const).map((role) => (
+            <ContestRole
+              key={role}
+              role={role}
+              names={contest[role]}
+              profiles={profiles}
+            />
+          ))}
         </article>
+      ))}
+    </div>
+  );
+}
+
+function ContestInfoLink({
+  label,
+  url,
+  folder,
+}: {
+  label: string;
+  url: string | null | undefined;
+  folder: string;
+}) {
+  if (!url) return null;
+  const linkClassName =
+    'rounded border border-border px-4 py-3 text-center font-semibold hover:text-accent';
+  const scoreboard = label === 'Scoreboard';
+  const localCsv = scoreboard && url.startsWith('/') && url.endsWith('.csv');
+  if (localCsv) {
+    return (
+      <Link
+        to="/archive/$contestFolder/scoreboard/"
+        params={{ contestFolder: folder }}
+        className={linkClassName}
+      >
+        {label}
+      </Link>
+    );
+  }
+  return (
+    <a
+      href={url}
+      target={scoreboard ? undefined : '_blank'}
+      rel="noopener noreferrer"
+      className={linkClassName}
+    >
+      {label}
+      {!scoreboard && ' ↗'}
+    </a>
+  );
+}
+
+function ContestRole({
+  role,
+  names,
+  profiles,
+}: {
+  role: 'setters' | 'testers';
+  names: string[];
+  profiles: Profiles;
+}) {
+  const visibleNames = names.filter(
+    (name) => profiles.directory.get(name)?.codeforces,
+  );
+  if (!visibleNames.length) return null;
+  return (
+    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+      <span className="text-label uppercase tracking-widest text-muted">
+        {role}
+      </span>
+      {visibleNames.map((name) => (
+        <Handle key={name} name={name} profiles={profiles} />
       ))}
     </div>
   );
