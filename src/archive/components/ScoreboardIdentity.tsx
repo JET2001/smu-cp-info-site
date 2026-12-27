@@ -6,8 +6,8 @@ import { CODEFORCES_BANDS } from '../../constants';
 
 export const backgrounds = {
   Selection: 'bg-background',
-  Invited: 'bg-[#f0ffff]',
-  'Invited (High School)': 'bg-[#fff0ff]',
+  Invited: 'bg-[#eff6ff]/30',
+  'Invited (High School)': 'bg-[#fdf2f8]/30',
 };
 
 export function Identity({
