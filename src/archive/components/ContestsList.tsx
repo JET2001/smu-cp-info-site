@@ -18,7 +18,7 @@ export function ContestsList({
           className="space-y-5 border-b border-border py-6 text-sm wrap-anywhere"
         >
           <ContestHeading {...contest} />
-          <nav className="grid grid-cols-2 gap-3 mobile:flex mobile:flex-wrap">
+          <nav className="flex flex-wrap items-center gap-x-2 gap-y-1 max-mobile:justify-between mobile:gap-x-6">
             {Object.entries(contest.info).map(([label, url]) => (
               <ContestInfoLink
                 key={label}
@@ -53,7 +53,7 @@ function ContestInfoLink({
 }) {
   if (!url) return null;
   const linkClassName =
-    'rounded border border-border px-4 py-3 text-center font-semibold hover:text-accent';
+    'py-2 font-medium underline decoration-foreground/25 underline-offset-4 hover:text-accent hover:decoration-current';
   const scoreboard = label === 'Scoreboard';
   const localCsv = scoreboard && url.startsWith('/') && url.endsWith('.csv');
   if (localCsv) {
@@ -75,7 +75,7 @@ function ContestInfoLink({
       className={linkClassName}
     >
       {label}
-      {!scoreboard && ' ↗'}
+      {!scoreboard && <span className="sr-only"> (opens in a new tab)</span>}
     </a>
   );
 }
