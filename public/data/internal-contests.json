@@ -1,0 +1,22 @@
+[
+  {
+    "folder": "2026-ICPC-Selection-Contest",
+    "title": "2026 ICPC Selection Contest",
+    "date": "18 July 2026",
+    "setters": [
+      "Jonathan Edward Teo Jun Rui"
+    ],
+    "testers": [
+      "Tai Tze Kin",
+      "Pham Tuan Thanh (Billy)",
+      "Ng Yu Peng",
+      "Tiong Guan Tan"
+    ],
+    "info": {
+      "Scoreboard": "scoreboard.csv",
+      "Problemset": "statements.pdf",
+      "Upsolve": "https://codeforces.com/gym/106627",
+      "Editorial": "editorial.pdf"
+    }
+  }
+]
