@@ -1,5 +1,27 @@
 [
   {
+    "team_id": "2017-t1",
+    "team_name": "SMURFS",
+    "season": "2017-2018",
+    "team_members": [],
+    "team_coaches": [],
+    "participation_note": "Participation verified. No results recorded."
+  },
+  {
+    "team_id": "2018-t1",
+    "team_name": "support",
+    "season": "2018-2019",
+    "team_members": [],
+    "team_coaches": ["Prof. Dai Bing Tian"]
+  },
+  {
+    "team_id": "2018-t2",
+    "team_name": "softmax",
+    "season": "2018-2019",
+    "team_members": [],
+    "team_coaches": ["Prof. Dai Bing Tian"]
+  },
+  {
     "team_id": "2024-t1",
     "team_name": "Bogosort",
     "season": "2024-2025",
