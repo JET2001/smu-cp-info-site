@@ -1,0 +1,56 @@
+[
+  {
+    "team_id": "2024-t1",
+    "team_name": "Bogosort",
+    "season": "2024-2025",
+    "team_members": [
+      "Pham Tuan Thanh (Billy)",
+      "Jonathan Edward Teo Jun Rui",
+      "Nicholas Ong Zheng Kai"
+    ],
+    "team_coaches": [
+      "Prof. Dai Bing Tian",
+      "Prof. Lee Yeow Leong"
+    ]
+  },
+  {
+    "team_id": "2025-t1",
+    "team_name": "'; DROP TABLE users;--'",
+    "season": "2025-2026",
+    "team_members": [
+      "Pham Tuan Thanh (Billy)",
+      "Jonathan Edward Teo Jun Rui",
+      "Tiong Guan Tan"
+    ],
+    "team_coaches": [
+      "Prof. Dai Bing Tian"
+    ]
+  },
+  {
+    "team_id": "2025-t2",
+    "team_name": "lost_and_unfound",
+    "season": "2025-2026",
+    "team_members": [
+      "Nicholas Ong Zheng Kai",
+      "Gilchris Nathaniel",
+      "Yvonnie Natasha"
+    ],
+    "team_coaches": [
+      "Prof. Dai Bing Tian"
+    ]
+  },
+  {
+    "team_id": "2026-t1",
+    "team_name": "I See PC",
+    "season": "2026-2027",
+    "team_members": [
+      "Tran Hai Dang",
+      "Le Jie Tan",
+      "Yvonnie Natasha"
+    ],
+    "team_coaches": [
+      "Prof. Dai Bing Tian",
+      "Jonathan Edward Teo Jun Rui"
+    ]
+  }
+]
