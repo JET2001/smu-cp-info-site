@@ -1,5 +1,32 @@
 [
   {
+    "team_id": "2017-t1",
+    "title": "The 2017 Asia Tsukuba Regional Contest",
+    "date": "17 December 2017",
+    "contest_rank": "37",
+    "total_teams_contest": 38,
+    "apac_rank": "",
+    "total_teams_apac": null
+  },
+  {
+    "team_id": "2018-t1",
+    "title": "The 2018 Asia Singapore Regional Contest",
+    "date": "13 December 2018",
+    "contest_rank": "22",
+    "total_teams_contest": 26,
+    "apac_rank": "",
+    "total_teams_apac": null
+  },
+  {
+    "team_id": "2018-t2",
+    "title": "The 2018 Asia Singapore Regional Contest",
+    "date": "13 December 2018",
+    "contest_rank": "26",
+    "total_teams_contest": 26,
+    "apac_rank": "",
+    "total_teams_apac": null
+  },
+  {
     "team_id": "2024-t1",
     "title": "The 2024 ICPC Asia Hanoi Regional Contest",
     "date": "13 December 2024",

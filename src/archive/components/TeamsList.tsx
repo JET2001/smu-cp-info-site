@@ -51,14 +51,20 @@ export function TeamsList({
                 {team.team_name}
               </th>
               <td className="p-4 align-top max-mobile:block max-mobile:px-0">
-                <Roster names={team.team_members} profiles={profiles} />
-                {team.team_coaches.length > 0 && (
-                  <div className="mt-4 border-t border-border pt-3">
+                {team.team_members.length ? (
+                  <Roster names={team.team_members} profiles={profiles} />
+                ) : (
+                  <p className="text-muted">Roster unconfirmed</p>
+                )}
+                {team.team_coaches.length > 0 ? (
+                  <div className="mt-4 pt-3">
                     <p className="mb-2 text-label uppercase tracking-widest text-muted">
                       {team.team_coaches.length === 1 ? 'Coach' : 'Coaches'}
                     </p>
                     <Roster names={team.team_coaches} profiles={profiles} />
                   </div>
+                ) : (
+                  <p className="mt-2 text-muted">Coach unknown</p>
                 )}
               </td>
               <td className="space-y-5 p-4 align-top max-mobile:block max-mobile:p-0">

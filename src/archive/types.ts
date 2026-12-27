@@ -25,6 +25,7 @@ export type InternalContest = {
 export type Team = {
   team_id: string;
   team_name: string;
+  participation_note?: string;
   season: string;
   team_members: string[];
   team_coaches: string[];
